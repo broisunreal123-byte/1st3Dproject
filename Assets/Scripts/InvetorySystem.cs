@@ -61,6 +61,8 @@ public class InventorySystem : MonoBehaviour
 
     void Update()
     {
+        
+        RecalculeList();
 
         if (Input.GetKeyDown(KeyCode.I) && !isOpen)
         {

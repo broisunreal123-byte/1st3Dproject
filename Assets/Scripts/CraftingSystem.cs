@@ -2,8 +2,8 @@ using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.UI;
 using TMPro;
-using System;
-using Unity.VisualScripting;
+using System.Collections;
+
 
 
 public class CraftingSystem : MonoBehaviour
@@ -27,7 +27,7 @@ public class CraftingSystem : MonoBehaviour
 
     public bool isOpen;
 
-    public BluePrint AxeBLP = new("Axe", 2, "Stone", 3, "Stick", 3);
+    public BluePrint AxeBLP = new("Axe", 2, "Stone", 3, "Stick", 2);
     void Awake()
     {
         if (Instance != null && Instance != this)
@@ -60,8 +60,10 @@ public class CraftingSystem : MonoBehaviour
     private void CraftAnyItem(BluePrint blp)
     {
         //add item into invetory
+
         InventorySystem.Instance.AddToInvetory(blp.Name);
 
+        //deleting items based on requirements
         if (blp.reqNum == 1)
         {
 
@@ -77,12 +79,11 @@ public class CraftingSystem : MonoBehaviour
 
         }
 
-        //remove crafted materials
-        InventorySystem.Instance.RemoveItem("Stone", 3);
 
-        InventorySystem.Instance.RecalculeList();
 
-        RefreshNeededItems();
+
+
+        StartCoroutine(calculate());
     }
 
     public void OpenToolsCategory()
@@ -116,7 +117,10 @@ public class CraftingSystem : MonoBehaviour
 
         }
 
+
     }
+
+    // refreshing items
     private void RefreshNeededItems()
     {
         int stone_count = 0;
@@ -140,9 +144,6 @@ public class CraftingSystem : MonoBehaviour
                     stick_count++;
 
                     break;
-                default:
-                    Debug.LogWarning($"Unknown item: {itemName}");
-                    break;
             }
 
             //------AXE------
@@ -151,7 +152,7 @@ public class CraftingSystem : MonoBehaviour
 
             Axereq2.text = "-3 Sticks [" + stick_count + "]";
 
-            if (stone_count >= 3 && stick_count >= 3)
+            if (stone_count >= 3 && stick_count >= 2 && !InventorySystem.Instance.CheckIfFull())
             {
 
                 craftAxeBTN.gameObject.SetActive(true);
@@ -160,11 +161,16 @@ public class CraftingSystem : MonoBehaviour
             else
             {
 
-                craftAxeBTN.gameObject.SetActive(true);
+                craftAxeBTN.gameObject.SetActive(false);
 
             }
 
         }
+    }
+    public IEnumerator calculate()
+    {
+        yield return new WaitForSeconds(1f);
+        RefreshNeededItems();
     }
 
 

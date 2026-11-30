@@ -2,7 +2,7 @@ using System;
 using System.Security.Cryptography;
 using UnityEngine;
 
-public class BluePrint : MonoBehaviour
+public class BluePrint
 {
     private string itemName;
 
