@@ -94,6 +94,11 @@ public class InventorySystem : MonoBehaviour
 
         itemList.Add(name);
 
+        RecalculeList();
+        CraftingSystem.Instance.RefreshNeededItems();
+
+        
+
     }
 
     private GameObject FindNextEmptySlot()
@@ -151,6 +156,11 @@ public class InventorySystem : MonoBehaviour
                 }
             }
         }
+
+        RecalculeList();
+
+        CraftingSystem.Instance.RefreshNeededItems();
+        
     }
     public void RecalculeList()
     {

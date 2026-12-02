@@ -96,7 +96,7 @@ public class CraftingSystem : MonoBehaviour
     }
     void Update()
     {
-        RefreshNeededItems();
+        
 
         if (Input.GetKeyDown(KeyCode.C) && !isOpen)
         {
@@ -121,7 +121,7 @@ public class CraftingSystem : MonoBehaviour
     }
 
     // refreshing items
-    private void RefreshNeededItems()
+    public void RefreshNeededItems()
     {
         int stone_count = 0;
 
@@ -169,7 +169,8 @@ public class CraftingSystem : MonoBehaviour
     }
     public IEnumerator calculate()
     {
-        yield return new WaitForSeconds(1f);
+        yield return 0; //so theres no delay
+        InventorySystem.Instance.RecalculeList();
         RefreshNeededItems();
     }
 
