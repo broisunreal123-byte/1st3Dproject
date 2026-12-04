@@ -1,4 +1,6 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using System.Collections;
 
 public class PlayerState : MonoBehaviour
 {
@@ -27,7 +29,7 @@ public class PlayerState : MonoBehaviour
     public float CurrentCalories
     {
         get { return currentCalories; }
-        set { currentCalories = Mathf.Clamp(value, 0f, 100f); }
+        set { currentCalories = Mathf.Clamp(value, 0f, 2000f); }
     }
 
  
@@ -49,6 +51,16 @@ public class PlayerState : MonoBehaviour
 
 
     public float MaxHydration => maxHydration;
+
+
+
+    //-----------DISTANCE VALUE--------------
+
+    private Vector3 lastPosition;
+
+    private float distanceTravelled;
+
+    [SerializeField] private GameObject playerPosition;
    
 
     void Awake()
@@ -65,6 +77,24 @@ public class PlayerState : MonoBehaviour
     void Start()
     {
         currentHealth = maxHealth;
+
+        currentCalories = maxCalories;
+
+        currentHydration = maxHydration;
+
+        StartCoroutine(DecreaseHydration());
+    }
+
+    IEnumerator DecreaseHydration()
+    {
+        while (true)
+        {
+
+            currentHydration -= 1f;
+
+             yield return new WaitForSeconds(2f);
+
+        }
     }
 
 
@@ -73,9 +103,19 @@ public class PlayerState : MonoBehaviour
     void Update()
     {
 
+        distanceTravelled += Vector3.Distance(playerPosition.transform.position, lastPosition);
+
+        lastPosition = playerPosition.transform.position;
+
+        if (distanceTravelled >= 5f)
+        {
+            distanceTravelled = 0f;
+
+            currentCalories -= 1f;
+        }
         if (Input.GetKeyDown(KeyCode.N))
         {
-            currentHealth -= 10;
+            currentHealth -= 10f;
         }
 
     }

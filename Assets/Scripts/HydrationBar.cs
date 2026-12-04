@@ -1,12 +1,14 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System.Collections;
+using System;
 
 public class HydrationBar : MonoBehaviour
 {
     private Slider slider;
 
-    public TMP_Text healthCounter;
+    public TMP_Text hydrationCounter;
 
     public GameObject playerState;
 
@@ -19,9 +21,19 @@ public class HydrationBar : MonoBehaviour
 
     }
 
+    void Start()
+    {
+
+        currentHydration = maxHydration;
+
+    }
+
+    
+
     // Update is called once per frame
     void Update()
     {
+        float hydrationPercent = currentHydration / maxHydration * 100;
         currentHydration = playerState.GetComponent<PlayerState>().CurrentHydration;
         maxHydration = playerState.GetComponent<PlayerState>().MaxHydration;
 
@@ -29,7 +41,7 @@ public class HydrationBar : MonoBehaviour
 
         slider.value = fillValue;
 
-        healthCounter.text = currentHydration + "/" + maxHydration;
+        hydrationCounter.text = hydrationPercent + "%";
 
     }
 }
