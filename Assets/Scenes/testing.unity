@@ -3097,7 +3097,7 @@ MonoBehaviour:
   currentCalories: 0
   maxCalories: 2000
   currentHydration: 0
-  maxHydration: 500
+  maxHydration: 100
   playerPosition: {fileID: 1407314870}
 --- !u!4 &1241480910
 Transform:
@@ -5155,6 +5155,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53e7b02284fa84047907d2e098dfa8bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventorySystem
+  ItemInfoUI: {fileID: 1291492247}
   inventoryScreenUI: {fileID: 948812371}
   slotList: []
   itemList: []

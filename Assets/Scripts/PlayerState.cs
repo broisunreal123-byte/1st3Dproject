@@ -17,7 +17,13 @@ public class PlayerState : MonoBehaviour
         set { currentHealth = Mathf.Clamp(value, 0f, 100f); }
     }
 
-    public float MaxHealth => maxHealth;
+    public float MaxHealth
+    {
+        get { return maxHealth; }
+        set { maxHealth = Mathf.Clamp(value, 0f, 100f); }
+    }
+
+    
     
 
     //---------PLAYER CALORIES----------
@@ -31,9 +37,14 @@ public class PlayerState : MonoBehaviour
         get { return currentCalories; }
         set { currentCalories = Mathf.Clamp(value, 0f, 2000f); }
     }
+    public float MaxCalories
+    {
+        get { return maxCalories; }
+        set { maxCalories = Mathf.Clamp(value, 0f, 2000f); }
+    }
 
  
-    public float MaxCalories => maxCalories;
+   
 
 
 
@@ -49,8 +60,13 @@ public class PlayerState : MonoBehaviour
         set { currentHydration = Mathf.Clamp(value, 0f, 100f); }
     }
 
+    public float MaxHydration
+    {
+        get { return maxHydration; }
+        set { maxHydration = Mathf.Clamp(value, 0f, 100f); }
+    }
 
-    public float MaxHydration => maxHydration;
+
 
 
 
@@ -90,7 +106,7 @@ public class PlayerState : MonoBehaviour
         while (true)
         {
 
-            currentHydration -= 1f;
+            currentHydration -= 0.2f;
 
              yield return new WaitForSeconds(2f);
 
