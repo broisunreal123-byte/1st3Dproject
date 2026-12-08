@@ -1,9 +1,9 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using TMPro;
  
  
 public class TrashSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPointerExitHandler
@@ -11,7 +11,7 @@ public class TrashSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoi
  
     public GameObject trashAlertUI;
  
-    private Text textToModify;
+    private TMP_Text textToModify;
  
     public Sprite trash_closed;
     public Sprite trash_opened;
@@ -47,15 +47,15 @@ public class TrashSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoi
  
     void Start()
     {
-        imageComponent = transform.Find("background").GetComponent<Image>();
+        imageComponent = transform.Find("background").transform.Find("trashcan").GetComponent<Image>();
  
-        textToModify = trashAlertUI.transform.Find("Text").GetComponent<Text>();
+        textToModify = trashAlertUI.transform.Find("Text").GetComponent<TextMeshProUGUI>();
  
         YesBTN = trashAlertUI.transform.Find("yes").GetComponent<Button>();
-        YesBTN.onClick.AddListener(delegate { DeleteItem(); });
+        YesBTN.onClick.AddListener(DeleteItem);
  
         NoBTN = trashAlertUI.transform.Find("no").GetComponent<Button>();
-        NoBTN.onClick.AddListener(delegate { CancelDeletion(); });
+        NoBTN.onClick.AddListener(CancelDeletion);
  
     }
  
@@ -75,7 +75,7 @@ public class TrashSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPoi
     IEnumerator notifyBeforeDeletion()
     {
         trashAlertUI.SetActive(true);
-        textToModify.text = "Throw away this " + itemName + "?";
+        textToModify.text = "You wanna throw this shit called " + itemName + "?";
         yield return new WaitForSeconds(1f);
     }
  

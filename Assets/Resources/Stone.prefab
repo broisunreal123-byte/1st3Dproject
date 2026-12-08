@@ -114,7 +114,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc17f9a04cf9bc647b48ff22e7375e20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryItem
-  isTrashable: 0
+  isTrashable: 1
   thisName: 
   thisDescription: 
   thisFunctionality: 
