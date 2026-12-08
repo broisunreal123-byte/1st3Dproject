@@ -120,5 +120,5 @@ MonoBehaviour:
   thisFunctionality: Crafting material
   isConsumable: 0
   healthEffect: 0
-  caloriesEffect: 0
-  hydrationEffect: 0
+  caloriesEffect: 10
+  hydrationEffect: 2
