@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections;
+using UnityEditor;
+using Unity.VisualScripting;
 
 
 
@@ -105,6 +107,11 @@ public class CraftingSystem : MonoBehaviour
 
             isOpen = true;
 
+            Cursor.lockState = CursorLockMode.None;
+            
+            SelectionManager.Instance.DisableSelection();
+            SelectionManager.Instance.GetComponent<SelectionManager>().enabled = false;
+
 
         }
         else if (Input.GetKeyDown(KeyCode.C) && isOpen)
@@ -114,6 +121,11 @@ public class CraftingSystem : MonoBehaviour
             toolScreenUI.SetActive(false);
 
             isOpen = false;
+
+            Cursor.lockState = CursorLockMode.Locked;
+
+            SelectionManager.Instance.EnableSelection();
+            SelectionManager.Instance.GetComponent<SelectionManager>().enabled = true;
 
         }
 

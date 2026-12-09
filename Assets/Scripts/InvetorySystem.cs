@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Microsoft.Unity.VisualStudio.Editor;
 using Mono.Cecil;
 using NUnit.Framework;
 using Unity.Collections;
@@ -26,6 +27,8 @@ public class InventorySystem : MonoBehaviour
 
     public bool isOpen;
 
+   
+
     //public bool isFull;
 
 
@@ -48,6 +51,7 @@ public class InventorySystem : MonoBehaviour
     {
         isOpen = false;
         PopulateSlotList();
+         
     }
 
     private void PopulateSlotList()
@@ -73,6 +77,9 @@ public class InventorySystem : MonoBehaviour
             inventoryScreenUI.SetActive(true);
             ItemInfoUI.SetActive(false);
             isOpen = true;
+            Cursor.lockState = CursorLockMode.None;
+            SelectionManager.Instance.DisableSelection();
+            SelectionManager.Instance.GetComponent<SelectionManager>().enabled = false;
             
 
         }
@@ -80,6 +87,9 @@ public class InventorySystem : MonoBehaviour
         {
             inventoryScreenUI.SetActive(false);
             isOpen = false;
+            Cursor.lockState = CursorLockMode.Locked;
+            SelectionManager.Instance.EnableSelection();
+            SelectionManager.Instance.GetComponent<SelectionManager>().enabled = true;
             
         }
 
