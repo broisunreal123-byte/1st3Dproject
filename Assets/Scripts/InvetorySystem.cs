@@ -123,25 +123,17 @@ public class InventorySystem : MonoBehaviour
                 return slot;
             }
         }
-        return new GameObject();
+        return null;
         
     }
 
     public bool CheckIfFull()
     {
-        int count = 0;
-        foreach (GameObject slot in slotList)
-        {
-            if (slot.transform.childCount > 0)
-            {
-                count++;
-            }
-        }
-        if (count >= 14)
+        GameObject availableSlot = FindNextEmptySlot();
+        if (availableSlot == null)
         {
             return true;
-        }
-        else
+        }else
         {
             return false;
         }
